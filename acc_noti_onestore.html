@@ -1,0 +1,88 @@
+﻿<HTML>
+<head>
+<script type="text/javascript">
+
+ function getVersion() {
+		
+		window.mobileApp.setVersion("1.653");
+ }
+		
+</script>
+<link rel="stylesheet" href="style.css">	  
+        
+<TITLE>회계학 기출 공지.정오표</TITLE>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>   
+<BODY leftMargin=5 topMargin=5 >
+<div class = "notice" >	
+<a href='https://ctamark.github.io/privacy_accStudy.html' target='_self'><span class='a0'>개인정보처리방침 보기</span></a>
+<span id='dday' class='a2'></span>
+(접수:27.1.25.~1.29.)
+필기:27.3.27.
+=====	
+<div class='ibox'>	
+<span class="red">공지.정오.오류</span>		
+	
+<span class='bodytitle'>●문제검색</span> 	
+검색할 때 '국9-, 국7-, 지9-, 서9-, 서7-'뒤에 연도를 입력하시면 해당 연도 문제만 보실 수 있어요.
+(예) 국9-2024(국가직9급 2024년도 문제만 볼 수 있음)	
+</div>	
+
+<span class='a1'>ver:1.77</span>
+<b>(심사대기중...)</b>	
+● 국7.23년 추가
+● #보고기간후사건 #재평가_회계처리 등 관련 키워드를 추가	
+● 키워드가 표시되지 않는 버그가 있어 수정 	
+	
+<span class='a1'>ver:1.76</span>
+● 지9.25년, 국7.25년 추가
+● #원가개념등 키워드를 추가	
+● '표준원가 조업도차이' 관련 이미지를 수정함		
+	
+							
+</div><!-- notice end-->
+<script  language = "javascript">	
+function update_dday(){
+
+var counter = document.getElementById("dday");
+
+var today = new Date(); //현재 날짜 가져오기
+
+// Date(year, month, day, hour, min, sec) // 2023년 4월 8일
+// month는 0부터 시작
+var dday = new Date(2027, 3-1, 27); //디데이
+
+//날짜와 시간 사이에 'T',
+//var dday = new Date("2022/04/02T00:00:00+0900").getTime(); //디데이
+var gap = dday - today;
+
+var totalSeconds = gap/1000;
+
+const day = Math.ceil(totalSeconds/(60 * 60 * 24));
+//ceil 올림, floor 내림, round 반올림
+                      
+var msg;
+if (day >=0){
+
+      msg =  '국가직9급 D -' + day + '일';
+
+    }else {
+
+      msg =  '수고하셨습니다';
+
+    }
+
+   counter.innerText = msg;
+}
+update_dday();
+</script>		
+</BODY>
+</HTML>
+
+
+
+
+
+
