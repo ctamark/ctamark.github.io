@@ -59,41 +59,45 @@ dev.isangjin@gmail.com
     
 </div>	
 
-<script  language = "javascript">	
-function update_dday(){
+<script language="javascript">
+function update_dday() {
+    var counter = document.getElementById("dday");
+    var today = new Date(); // 현재 날짜 가져오기
 
-var counter = document.getElementById("dday");
+    var dday = new Date(2027, 3 - 1, 27);     // 국가직 9급
+    var dday_cta = new Date(2027, 4 - 1, 24); // 세무사
+    var dday_cpa = new Date(2027, 2 - 1, 28); // 회계사
 
-var today = new Date(); //현재 날짜 가져오기
-
-// Date(year, month, day, hour, min, sec) // 2023년 4월 8일
-// month는 0부터 시작
-var dday = new Date(2027, 3-1, 27); //디데이
-
-//날짜와 시간 사이에 'T',
-//var dday = new Date("2022/04/02T00:00:00+0900").getTime(); //디데이
-var gap = dday - today;
-
-var totalSeconds = gap/1000;
-
-const day = Math.ceil(totalSeconds/(60 * 60 * 24));
-//ceil 올림, floor 내림, round 반올림
-                      
-var msg;
-if (day >=0){
-
-      msg =  '국가직9급 D -' + day + '일';
-
-    }else {
-
-      msg =  '수고하셨습니다';
-
+    // 남은 일수 계산 함수
+    function getDiffDays(targetDate) {
+        var gap = targetDate - today;
+        return Math.ceil(gap / (1000 * 60 * 60 * 24));
     }
 
-   counter.innerText = msg;
+    const day = getDiffDays(dday);
+    const day_cta = getDiffDays(dday_cta);
+    const day_cpa = getDiffDays(dday_cpa);
+
+    // 문구 생성 함수
+    function formatMsg(title, diff) {
+        if (diff > 0) {
+            return title + ' D-' + diff + '일';
+        } else if (diff === 0) {
+            return title + ' D-Day';
+        } else {
+            return title + ' 수고하셨습니다';
+        }
+    }
+
+    var msg_9 = formatMsg('국가직9급', day);
+    var msg_cta = formatMsg('세무사', day_cta);
+    var msg_cpa = formatMsg('회계사', day_cpa);
+
+    // 구분자( / )로 이어서 출력
+   counter.innerHTML = msg_cpa + '<br>' + msg_9 + '<br>' + msg_cta;
 }
 update_dday();
-</script>		
+</script>
 	
 </body> 
 </html>
