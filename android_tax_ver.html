@@ -14,7 +14,7 @@
 	
 <div class='box-note0'><span class='a3'>[공지.정오.오류]</span> 	<!-- 공지등 시작-->	   	
 <div class='subbox'>	
-<details> <summary><b>27년 주요세법개정</b>(펼치기 updated:261215.1)</summary>---<b>법인세법</b>---	
+<details> <summary><b>27년 주요세법개정</b>(펼치기 updated:261216.0)</summary>---<b>법인세법</b>---	
 ●<b>자기주식처분이익 (익금불산입항목, 자본거래)</b>
 (종전: 익금산입 / 27.1.1. 이후 처분분부터 적용)
 - 26.12.31. 이전에 처분 후 자처익을 27년 이후 자본전입: 
@@ -92,12 +92,10 @@
 
 ●(조특법) 월세세액공제 	
 공제 한도 연 1,400만원(종전 1,000만원)	
-공제율: 
 <table class='itable'><tr><th>총급여</th><th>공제율</th></tr>
 <tr><td>5,500만원 이하</td><td>17%</td>	</tr>
 <tr><td>5,500만원 초과~8,000만원 이하</td><td>15%</td>	</tr>
-</table>	
-총급여 8,000만 원이하인 청년(15~34세)은 17%적용	
+</table> (*)총급여 8,000만 원이하인 청년(15~34세)은 17%적용	
 	
 ---<b>부가가치세법</b>---
 ●신용카드매출전표등 발행세액공제 현행유지
@@ -115,6 +113,11 @@
 ●(27추가) 금지금 및 외화 직접 매각 근거 마련
 <span class='line'> 압류재산 중 금지금은 적격금지금유통업자에게, 외화는 금융회사 등에 관할 세무서장이 공매 대신 직접 매각 가능</span>
 (종전: 상장된증권.가상자산만 직접매각 가능)	
+
+
+<div class="detailControl">
+	<button type="button" onclick="toggleDetails(false)">접기</button>
+</div>
 	
 </details>	
 </div>
@@ -190,8 +193,18 @@ function update_dday() {
     // 구분자( / )로 이어서 출력
    counter.innerHTML = msg_cpa +  '<br>' + msg_cta + '<br>' + msg_9 ;
 }
+
+function toggleDetails(isOpen) {
+    document.querySelectorAll('.subbox details').forEach(detail => {
+        detail.open = isOpen;
+    });
+}
+
+	
 update_dday();
 </script>
+
+
 	
 </body> 
 </html>
