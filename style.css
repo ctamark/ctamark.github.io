@@ -1346,7 +1346,7 @@ table.border th {
 */
 
 .itable td {
-   /* border: 1px solid #333;*/
+    border: 1px solid #333;
     padding: 2px;
     vertical-align: top;
 }
